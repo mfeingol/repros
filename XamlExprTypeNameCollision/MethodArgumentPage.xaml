@@ -1,0 +1,16 @@
+<!--
+    A method argument names an element (x:Name="Entry") whose name is also a type name.
+    Expected: a binding to the Entry's Text, passed to String.IsNullOrEmpty.
+    Actual: (Entry.Text) is taken for a standalone attached property: MAUIX2002 "Standalone attached
+    property expression (Entry.Text) is not supported". The parentheses belong to the method call.
+-->
+<ContentPage xmlns:local="clr-namespace:XamlExprTypeNameCollision"
+             x:Class="XamlExprTypeNameCollision.MethodArgumentPage"
+             x:DataType="local:MainViewModel">
+
+    <VerticalStackLayout Padding="30,0" Spacing="12">
+        <Entry x:Name="Entry" />
+        <Label Text="Entry is empty" IsVisible="{String.IsNullOrEmpty(Entry.Text)}" />
+    </VerticalStackLayout>
+
+</ContentPage>

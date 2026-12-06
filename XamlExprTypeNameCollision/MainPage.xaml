@@ -1,0 +1,14 @@
+<!--
+    The expression starts with Size, a BindingContext property whose name is also a type name.
+    Expected: a binding comparing the property with Size.Large.
+    Actual: parsed as a markup extension: MAUIG1001 "Empty value string in markup expression".
+-->
+<ContentPage xmlns:local="clr-namespace:XamlExprTypeNameCollision"
+             x:Class="XamlExprTypeNameCollision.MainPage"
+             x:DataType="local:MainViewModel">
+
+    <VerticalStackLayout Padding="30,0" Spacing="12">
+        <Label Text="Large" IsVisible="{Size == Size.Large}" />
+    </VerticalStackLayout>
+
+</ContentPage>

@@ -1,0 +1,16 @@
+<!--
+    The expression starts with Trip?. where Trip is a BindingContext property and also a type in the
+    default XAML namespace (via the XmlnsDefinition in GlobalXmlns.cs).
+    Expected: a binding.
+    Actual: the source generator crashes: MAUIG1001 "The given key Microsoft.Maui.Controls.Xaml.ElementNode
+    was not present in the dictionary", reported at (1,1) for the whole file.
+-->
+<ContentPage xmlns:local="clr-namespace:XamlExprTypeNameCollision"
+             x:Class="XamlExprTypeNameCollision.NullConditionalPage"
+             x:DataType="local:MainViewModel">
+
+    <VerticalStackLayout Padding="30,0" Spacing="12">
+        <Label Text="Not current" IsVisible="{Trip?.IsCurrent != true}" />
+    </VerticalStackLayout>
+
+</ContentPage>

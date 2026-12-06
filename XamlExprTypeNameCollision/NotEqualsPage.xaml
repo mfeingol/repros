@@ -1,0 +1,15 @@
+<!--
+    Same as MainPage, with != instead of ==.
+    Expected: a binding comparing the property with Size.Large.
+    Actual: parsed as a markup extension with a property named "!": MAUIX2002, and the generated code
+    tries to create an instance of Microsoft.Maui.Graphics.Size.
+-->
+<ContentPage xmlns:local="clr-namespace:XamlExprTypeNameCollision"
+             x:Class="XamlExprTypeNameCollision.NotEqualsPage"
+             x:DataType="local:MainViewModel">
+
+    <VerticalStackLayout Padding="30,0" Spacing="12">
+        <Label Text="Not large" IsVisible="{Size != Size.Large}" />
+    </VerticalStackLayout>
+
+</ContentPage>
