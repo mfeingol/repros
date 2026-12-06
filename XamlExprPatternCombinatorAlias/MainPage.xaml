@@ -1,0 +1,22 @@
+<!--
+    Issue: the AND/OR operator aliases also rewrite C#'s 'and'/'or' pattern combinators.
+
+    The aliases are documented as case-insensitive, so lowercase 'or' and 'and' in a pattern become || and &&.
+    Expected: Name is null or "" and Count is > 0 and < 10, compiled as C# patterns.
+    Actual: Name is null || "" (CS0019) and Count is > 0 && < 10 (CS1525).
+-->
+<ContentPage xmlns:local="clr-namespace:XamlExprPatternCombinatorAlias"
+             x:Class="XamlExprPatternCombinatorAlias.MainPage"
+             x:DataType="local:MainViewModel">
+
+    <VerticalStackLayout Padding="30,0" Spacing="12">
+
+        <!-- Fails: CS0019 -->
+        <Label Text="No name" IsVisible="{Name is null or ''}" />
+
+        <!-- Fails: CS1525 -->
+        <Label Text="A few" IsVisible="{Count is &gt; 0 and &lt; 10}" />
+
+    </VerticalStackLayout>
+
+</ContentPage>
