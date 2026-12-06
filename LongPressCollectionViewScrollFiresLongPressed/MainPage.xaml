@@ -1,0 +1,47 @@
+<ContentPage x:Class="LongPressCollectionViewScrollFiresLongPressed.MainPage">
+
+    <Grid
+        Padding="30,0"
+        RowSpacing="25"
+        RowDefinitions="Auto,Auto,*,Auto,*">
+
+        <Label
+            Grid.Row="0"
+            Text="LongPressGestureRecognizer in a CollectionView item"
+            Style="{StaticResource Headline}"
+            SemanticProperties.HeadingLevel="Level1" />
+
+        <Label
+            Grid.Row="1"
+            Text="Press on the list and drag up and down to scroll it, without holding still.&#10;&#10;Expected: LongPressed is never logged, because the finger moves well beyond AllowableMovement.&#10;Actual: LongPressed is logged for the item where the drag started." />
+
+        <CollectionView
+            x:Name="ItemsView"
+            Grid.Row="2"
+            SelectionMode="None">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="x:String">
+                    <Grid Padding="12">
+                        <Grid.GestureRecognizers>
+                            <LongPressGestureRecognizer
+                                LongPressing="OnLongPressing"
+                                LongPressed="OnLongPressed" />
+                        </Grid.GestureRecognizers>
+                        <Label Text="{Binding .}" />
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Button
+            Grid.Row="3"
+            Text="Clear log"
+            Clicked="OnClearClicked"
+            HorizontalOptions="Fill" />
+
+        <ScrollView Grid.Row="4">
+            <Label x:Name="LogLabel" FontFamily="monospace" />
+        </ScrollView>
+    </Grid>
+
+</ContentPage>
