@@ -1,0 +1,31 @@
+<!--
+    Issue: a member after ?. is rewritten as a BindingContext member when the BindingContext has a
+    member with the same name.
+
+    MainViewModel and Person both have a Name property.
+    Expected: __source.Child?.Name, with handlers for Child and Child.Name.
+    Actual: __source.Child?.__source.Name (CS1061: 'Person' does not contain a definition for '__source'),
+    with a handler for MainViewModel.Name instead of Person.Name.
+    Without ?. ({Child.Name != null}) the generated code is correct.
+-->
+<ContentPage xmlns:local="clr-namespace:XamlExprMemberRewrite"
+             x:Class="XamlExprMemberRewrite.MainPage"
+             x:DataType="local:MainViewModel">
+
+    <VerticalStackLayout Padding="30,0" Spacing="12">
+
+        <!-- Fails: CS1061 -->
+        <Label Text="Child has a name" IsVisible="{Child?.Name != null}" />
+
+        <!-- Fails: CS1061 -->
+        <Label Text="{Child?.Name ?? '(none)'}" />
+
+        <!-- Works -->
+        <Label Text="Child has a name" IsVisible="{Child.Name != null}" />
+
+        <!-- Check: property named after its own enum type -->
+        <Label Text="Happy" IsVisible="{Mood == Mood.Happy}" />
+
+    </VerticalStackLayout>
+
+</ContentPage>
