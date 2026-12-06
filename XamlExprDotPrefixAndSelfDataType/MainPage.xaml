@@ -1,0 +1,36 @@
+﻿<!--
+    Issue: MAUIX2008 when x:DataType is the page's own type.
+
+    The page is its own BindingContext (BindingContext = this), so x:DataType is the page type.
+    Most expressions that name a member then fail with MAUIX2008 ("'ViewModel' exists on both
+    'MainPage' and 'MainPage'"), even though both candidates are the same member of the same type.
+    It only fires when the expression begins with the member: the same member elsewhere in an
+    expression compiles to a correct binding, so the check is also inconsistent.
+-->
+<ContentPage xmlns:local="clr-namespace:XamlExprDotPrefixAndSelfDataType"
+             x:Class="XamlExprDotPrefixAndSelfDataType.MainPage"
+             x:DataType="local:MainPage">
+
+    <VerticalStackLayout Padding="30,0" Spacing="12">
+
+        <!-- Fails with MAUIX2008 -->
+        <Label Text="Busy" IsVisible="{ViewModel.IsBusy}" />
+
+        <!-- Fails with MAUIX2008 -->
+        <Label Text="Not busy" IsVisible="{ViewModel.IsBusy == false}" />
+
+        <!-- Fails with MAUIX2008 -->
+        <Label Text="Busy and ready" IsVisible="{ViewModel.IsBusy AND ViewModel.IsReady}" />
+
+        <!-- Compiles, and generates a binding that tracks ViewModel and IsBusy -->
+        <Label Text="Not busy" IsVisible="{!ViewModel.IsBusy}" />
+
+        <!-- Compiles, and generates a binding that tracks ViewModel and Name -->
+        <Label Text="Has name" IsVisible="{!String.IsNullOrEmpty(ViewModel.Name)}" />
+
+        <!-- Compiles: the suggested '.' prefix, but it only works when it begins the expression (see DotPrefixPage.xaml) -->
+        <Label Text="Not busy" IsVisible="{.ViewModel.IsBusy == false}" />
+
+    </VerticalStackLayout>
+
+</ContentPage>

@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="XamlExprDotPrefixAndSelfDataType.csproj">
+    <Deploy Solution="Debug|*" />
+  </Project>
+</Solution>

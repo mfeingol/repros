@@ -1,0 +1,34 @@
+<!--
+    Issue: the '.' (BindingContext member) prefix is only honored at the start of an expression.
+
+    Anywhere else, the generator either copies the '.' into the generated C# (CS1525 / CS1001),
+    or treats the expression as a one-time local value instead of a binding.
+
+    x:DataType here is a view model, so there's no MAUIX2008 conflict: the prefix is optional but
+    legal. On a page whose x:DataType is its own type (MainPage.xaml) it's the only way to name a
+    member, so these forms can't be written there at all.
+-->
+<ContentPage xmlns:local="clr-namespace:XamlExprDotPrefixAndSelfDataType"
+             x:Class="XamlExprDotPrefixAndSelfDataType.DotPrefixPage"
+             x:DataType="local:MainViewModel">
+
+    <VerticalStackLayout Padding="30,0" Spacing="12">
+
+        <!-- Works: '.' starts the expression -->
+        <Label Text="Not busy" IsVisible="{.IsBusy == false}" />
+
+        <!-- Fails: becomes SetValue(IsVisibleProperty, !.IsBusy), not a binding -->
+        <Label Text="Not busy" IsVisible="{!.IsBusy}" />
+
+        <!-- Fails: becomes __source.IsBusy && .IsReady -->
+        <Label Text="Busy and ready" IsVisible="{.IsBusy AND .IsReady}" />
+
+        <!-- Fails: becomes String.IsNullOrEmpty(.__source.Name) -->
+        <Label Text="No name" IsVisible="{String.IsNullOrEmpty(.Name)}" />
+
+        <!-- Fails: becomes SetValue(IsVisibleProperty, (.Name ?? "") == ""), not a binding -->
+        <Label Text="No name" IsVisible="{(.Name ?? '') == ''}" />
+
+    </VerticalStackLayout>
+
+</ContentPage>
