@@ -1,0 +1,11 @@
+<Shell
+    x:Class="XamlExprNullConditionalTracking.AppShell"
+    xmlns:local="clr-namespace:XamlExprNullConditionalTracking"
+    Title="XamlExprNullConditionalTracking">
+
+    <ShellContent
+        Title="Home"
+        ContentTemplate="{DataTemplate local:MainPage}"
+        Route="MainPage" />
+
+</Shell>

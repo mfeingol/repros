@@ -1,0 +1,41 @@
+﻿<ContentPage xmlns:local="clr-namespace:XamlExprNullConditionalTracking"
+             x:Class="XamlExprNullConditionalTracking.MainPage"
+             x:DataType="local:MainViewModel">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="30,0"
+            Spacing="12">
+
+            <Label
+                Text="C# expressions with ?. don't track members after the ?."
+                Style="{StaticResource Headline}"
+                SemanticProperties.HeadingLevel="Level1" />
+
+            <Label Text="Tap the buttons. Every row in a group should show the same value after each tap." />
+
+            <Button Text="Rename Child" Clicked="OnRenameClicked" />
+
+            <Label Text="1. {Binding Child.Name} (compiled binding, updates)" FontAttributes="Bold" />
+            <Label Text="{Binding Child.Name}" />
+
+            <Label Text="2. {Child.Name ?? '(none)'} (expression without ?., updates)" FontAttributes="Bold" />
+            <Label Text="{Child.Name ?? '(none)'}" />
+
+            <Label Text="3. {Child?.Name ?? '(none)'} (expression with ?., does NOT update)" FontAttributes="Bold" TextColor="Red" />
+            <Label Text="{Child?.Name ?? '(none)'}" />
+
+            <Button Text="Add item" Clicked="OnAddItemClicked" />
+
+            <Label Text="4. {Binding Items.Count} (compiled binding, updates)" FontAttributes="Bold" />
+            <Label Text="{Binding Items.Count}" />
+
+            <Label Text="5. {Items.Count > 0 ? 'has items' : 'empty'} (expression without ?., updates)" FontAttributes="Bold" />
+            <Label Text="{Items.Count > 0 ? 'has items' : 'empty'}" />
+
+            <Label Text="6. {Items?.Count > 0 ? 'has items' : 'empty'} (expression with ?., does NOT update)" FontAttributes="Bold" TextColor="Red" />
+            <Label Text="{Items?.Count > 0 ? 'has items' : 'empty'}" />
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
