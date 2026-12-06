@@ -1,0 +1,36 @@
+<ContentPage x:Class="LongPressButtonFiresClicked.MainPage">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="30,0"
+            Spacing="25">
+
+            <Label
+                Text="LongPressGestureRecognizer on a Button"
+                Style="{StaticResource Headline}"
+                SemanticProperties.HeadingLevel="Level1" />
+
+            <Label Text="Press and hold the button until LongPressed appears in the log, then release.&#10;&#10;Expected: only LongPressing/LongPressed are logged.&#10;Actual: Button.Clicked is also logged on release." />
+
+            <Button
+                x:Name="LongPressBtn"
+                Text="Long press me"
+                Clicked="OnButtonClicked"
+                HorizontalOptions="Fill">
+                <Button.GestureRecognizers>
+                    <LongPressGestureRecognizer
+                        LongPressing="OnLongPressing"
+                        LongPressed="OnLongPressed" />
+                </Button.GestureRecognizers>
+            </Button>
+
+            <Button
+                Text="Clear log"
+                Clicked="OnClearClicked"
+                HorizontalOptions="Fill" />
+
+            <Label x:Name="LogLabel" FontFamily="monospace" />
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

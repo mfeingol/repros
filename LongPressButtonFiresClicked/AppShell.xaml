@@ -1,0 +1,11 @@
+<Shell
+    x:Class="LongPressButtonFiresClicked.AppShell"
+    xmlns:local="clr-namespace:LongPressButtonFiresClicked"
+    Title="LongPressButtonFiresClicked">
+
+    <ShellContent
+        Title="Home"
+        ContentTemplate="{DataTemplate local:MainPage}"
+        Route="MainPage" />
+
+</Shell>
