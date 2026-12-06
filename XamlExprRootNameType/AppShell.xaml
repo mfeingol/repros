@@ -1,0 +1,11 @@
+<Shell
+    x:Class="XamlExprRootNameType.AppShell"
+    xmlns:local="clr-namespace:XamlExprRootNameType"
+    Title="XamlExprRootNameType">
+
+    <ShellContent
+        Title="Home"
+        ContentTemplate="{DataTemplate local:MainPage}"
+        Route="MainPage" />
+
+</Shell>

@@ -1,0 +1,28 @@
+<!--
+    Issue: an expression starting with the root element's x:Name uses the XAML element type
+    (ContentPage), not the x:Class type (MainPage).
+
+    The page's BindingContext is a view model, and the page exposes its own bindable property, ShowDetails.
+    Expected: {Root.ShowDetails} binds to MainPage.ShowDetails on the root element.
+    Actual: CS1061: 'ContentPage' does not contain a definition for 'ShowDetails'.
+    A {Binding} with Source={x:Reference Root} and x:DataType=local:MainPage works.
+-->
+<ContentPage xmlns:local="clr-namespace:XamlExprRootNameType"
+             x:Class="XamlExprRootNameType.MainPage"
+             x:Name="Root"
+             x:DataType="local:MainViewModel">
+
+    <VerticalStackLayout Padding="30,0" Spacing="12">
+
+        <!-- Fails: CS1061 -->
+        <Label Text="Details" IsVisible="{Root.ShowDetails}" />
+
+        <!-- Fails: CS1061 -->
+        <Label Text="No details" IsVisible="{!Root.ShowDetails}" />
+
+        <!-- Works -->
+        <Label Text="Details" IsVisible="{Binding ShowDetails, Source={x:Reference Root}, x:DataType=local:MainPage}" />
+
+    </VerticalStackLayout>
+
+</ContentPage>
