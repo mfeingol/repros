@@ -1,0 +1,48 @@
+<ContentPage x:Class="LongPressCollectionViewTapFiresLongPressed.MainPage">
+
+    <Grid
+        Padding="30,0"
+        RowSpacing="25"
+        RowDefinitions="Auto,Auto,*,Auto,*">
+
+        <Label
+            Grid.Row="0"
+            Text="LongPressGestureRecognizer in a CollectionView item"
+            Style="{StaticResource Headline}"
+            SemanticProperties.HeadingLevel="Level1" />
+
+        <Label
+            Grid.Row="1"
+            Text="Quickly tap (don't hold) an item in the list.&#10;&#10;Expected: only SelectionChanged is logged.&#10;Actual: SelectionChanged is logged, followed by LongPressed." />
+
+        <CollectionView
+            x:Name="ItemsView"
+            Grid.Row="2"
+            SelectionMode="Single"
+            SelectionChanged="OnSelectionChanged">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="x:String">
+                    <Grid Padding="12">
+                        <Grid.GestureRecognizers>
+                            <LongPressGestureRecognizer
+                                LongPressing="OnLongPressing"
+                                LongPressed="OnLongPressed" />
+                        </Grid.GestureRecognizers>
+                        <Label Text="{Binding .}" />
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Button
+            Grid.Row="3"
+            Text="Clear log"
+            Clicked="OnClearClicked"
+            HorizontalOptions="Fill" />
+
+        <ScrollView Grid.Row="4">
+            <Label x:Name="LogLabel" FontFamily="monospace" />
+        </ScrollView>
+    </Grid>
+
+</ContentPage>
